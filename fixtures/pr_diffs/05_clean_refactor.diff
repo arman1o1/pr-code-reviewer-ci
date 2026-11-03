@@ -1,0 +1,9 @@
+diff --git a/utils/formatting.py b/utils/formatting.py
+index e5f6g7h..i8j9k0l 100644
+--- a/utils/formatting.py
++++ b/utils/formatting.py
+@@ -5,5 +5,6 @@ def format_display_name(first_name: str, last_name: str) -> str:
+-    return f"{first_name.strip()} {last_name.strip()}".title()
++    clean_first = first_name.strip()
++    clean_last = last_name.strip()
++    return f"{clean_first} {clean_last}".title()

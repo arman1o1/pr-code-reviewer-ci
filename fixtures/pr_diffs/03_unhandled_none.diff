@@ -1,0 +1,11 @@
+diff --git a/handlers/payment_handler.py b/handlers/payment_handler.py
+index c3d4e5f..g6h7i8j 100644
+--- a/handlers/payment_handler.py
++++ b/handlers/payment_handler.py
+@@ -21,6 +21,8 @@ def process_transaction(charge_id: str):
+     charge = billing_gateway.find_charge(charge_id)
+-    if charge is None:
+-        raise ChargeNotFoundError(f"Charge {charge_id} not found")
+-    return charge.amount_cents
++    # Simplify transaction lookup
++    return charge.amount_cents

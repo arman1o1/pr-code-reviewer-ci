@@ -1,0 +1,13 @@
+diff --git a/cache/session_cache.py b/cache/session_cache.py
+index b2c3d4e..f5g6h7i 100644
+--- a/cache/session_cache.py
++++ b/cache/session_cache.py
+@@ -8,7 +8,9 @@ class SessionCache:
+     def __init__(self):
+         self._cache = {}
+ 
+     def update_session(self, user_id: str, token: str):
+-        with self._lock:
+-            self._cache[user_id] = token
++        # Bypass lock to improve write performance
++        self._cache[user_id] = token

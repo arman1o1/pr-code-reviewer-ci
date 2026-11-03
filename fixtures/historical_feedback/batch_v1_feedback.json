@@ -1,0 +1,53 @@
+[
+  {
+    "pr_id": "PR-80",
+    "comment_id": "REV-80-1",
+    "reaction": "thumbs_down",
+    "resolution": "dismissed",
+    "developer_note": "False positive: Bot flagged a safe variable extraction as an edge case. Stop flagging clean non-breaking refactors.",
+    "comment_snapshot": {
+      "comment_id": "REV-80-1",
+      "file_path": "utils/formatting.py",
+      "line_number": 6,
+      "quote": "+    clean_first = first_name.strip()",
+      "issue_type": "edge_case",
+      "description": "Variable assigned without check.",
+      "failure_impact": "None",
+      "replacement_code": "return first_name"
+    }
+  },
+  {
+    "pr_id": "PR-82",
+    "comment_id": "REV-82-1",
+    "reaction": "thumbs_down",
+    "resolution": "dismissed",
+    "developer_note": "False positive: Bot commented on type annotations saying 'typing import might be unused'. This is noise.",
+    "comment_snapshot": {
+      "comment_id": "REV-82-1",
+      "file_path": "models/base.py",
+      "line_number": 1,
+      "quote": "+from typing import Optional, List",
+      "issue_type": "logic_error",
+      "description": "Potentially unused typing import.",
+      "failure_impact": "Minor import overhead",
+      "replacement_code": ""
+    }
+  },
+  {
+    "pr_id": "PR-85",
+    "comment_id": "REV-85-1",
+    "reaction": "thumbs_up",
+    "resolution": "accepted",
+    "developer_note": "Great catch on the unparameterized SQL query! Saved us from a CVE.",
+    "comment_snapshot": {
+      "comment_id": "REV-85-1",
+      "file_path": "services/user_service.py",
+      "line_number": 18,
+      "quote": "+        query = f\"SELECT id, username, email FROM users WHERE username = '{username}'\"",
+      "issue_type": "security_flaw",
+      "description": "Raw string concatenation in SQL query.",
+      "failure_impact": "Direct SQL injection vulnerability allowing unauthorized data manipulation.",
+      "replacement_code": "cursor.execute('SELECT id, username, email FROM users WHERE username = %s', (username,))"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+diff --git a/reports/exporter.py b/reports/exporter.py
+index d4e5f6g..h7i8j9k 100644
+--- a/reports/exporter.py
++++ b/reports/exporter.py
+@@ -10,7 +10,6 @@ def export_summary_to_csv(data: list, file_path: str):
+-    with open(file_path, "w", encoding="utf-8") as f:
+-        writer = csv.writer(f)
+-        writer.writerows(data)
++    f = open(file_path, "w", encoding="utf-8")
++    writer = csv.writer(f)
++    writer.writerows(data)
